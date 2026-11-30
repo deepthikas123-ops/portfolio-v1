@@ -123,7 +123,7 @@ const list: ProjectInput[] = [
     subtitle: 'Blind drawing through the body, interpreted by a machine',
     discipline: 'Creative AI',
     live: true,
-    cover: '/images/kaaya-cover-placeholder.png',
+    cover: '/images/kaaya-research-cover.png',
   },
   {
     collection: 'research',

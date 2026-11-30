@@ -198,7 +198,7 @@ export default function BadgeRig() {
         onKeyDown={onKey}
         {...grab}
       >
-        <img className="bh-layer" draggable={false} src="/images/badge/strap.png" alt="" aria-hidden="true" width={130} height={415} decoding="async" />
+        <img className="bh-layer" draggable={false} src="/images/badge/strap-orange.png" alt="" aria-hidden="true" width={130} height={415} decoding="async" />
       </motion.div>
       <motion.div className="bh-hanger" data-layer="hanger" style={{ y: shownY, rotate: angle }}>
         <div className="bh-pouch bh-grab-pouch" data-layer="pouch" {...grabPouch}>
