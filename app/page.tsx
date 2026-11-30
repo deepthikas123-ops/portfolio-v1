@@ -1,50 +1,15 @@
 import Link from 'next/link';
-import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
+import { Reveal } from '@/components/Motion';
 import BadgeHero from '@/components/BadgeHero';
 import Corkboard from '@/components/Corkboard';
 import MissingPiece from '@/components/MissingPiece';
+import ProjectsGrid from '@/components/home/ProjectsGrid';
 import ResearchGrid from '@/components/home/ResearchGrid';
 import MakerDiagram from '@/components/home/MakerDiagram';
-import { projects, projectHref } from '@/components/projects';
-
-function Cards({ items }: { items: typeof projects }) {
-  return <Stagger as="ul" className="index-card-grid">{items.map((p) => (
-    <StaggerItem as="li" key={p.slug}>
-      {p.live ? (
-        <Link href={projectHref(p)} className="index-card">
-          <div className={`index-card-image ${p.coverClass ?? ''}`}>
-            {p.cover ? <img src={p.cover} alt="" loading="lazy" /> : <span aria-hidden="true">{p.title}</span>}
-            <span className="index-card-number">EXHIBIT {p.index}</span>
-          </div>
-          <div className="index-card-copy">
-            <span className="index-card-discipline">{p.discipline}</span>
-            <h3>{p.title}</h3><p>{p.subtitle}</p>
-            <span className="index-card-link">Explore case study ↗</span>
-          </div>
-        </Link>
-      ) : (
-        <div className="index-card is-placeholder">
-          <div className={`index-card-image ${p.coverClass ?? ''}`}>
-            {p.cover ? <img src={p.cover} alt="" loading="lazy" /> : <span aria-hidden="true">{p.title}</span>}
-            <span className="index-card-number">EXHIBIT {p.index}</span>
-            <span className="index-card-soon">COMING SOON</span>
-          </div>
-          <div className="index-card-copy">
-            <span className="index-card-discipline">{p.discipline}</span>
-            <h3>{p.title}</h3><p>{p.subtitle}</p>
-            <span className="index-card-link is-soon">Documentation in progress</span>
-          </div>
-        </div>
-      )}
-    </StaggerItem>
-  ))}</Stagger>;
-}
+import { projects } from '@/components/projects';
 
 export default function Home() {
   const count = (c: 'project' | 'research') => String(projects.filter((p) => p.collection === c).length).padStart(2, '0');
-  // registry order decides the sequence (and the exhibit numbers) inside each collection
-  const inCollection = (c: 'project' | 'research') => projects.filter((p) => p.collection === c);
-  const liveProjects = inCollection('project');
   return <>
     <BadgeHero />
 
@@ -70,7 +35,7 @@ export default function Home() {
 
     <section className="index-collection-section" id="projects"><div className="wrap">
       <div className="index-section-heading"><div><p className="index-section-kicker">03 / THINGS I HAVE MADE</p><h2>Projects</h2></div><p>Prototypes, products and playful attempts at making an idea tangible.</p></div>
-      <Cards items={liveProjects} />
+      <ProjectsGrid />
     </div></section>
 
     <section className="index-research-section" id="research"><div className="wrap">
