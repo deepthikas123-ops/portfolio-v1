@@ -13,12 +13,11 @@ export default function ResearchGrid() {
         <StaggerItem as="li" key={p.slug} className="rs-item">
           <Link href={projectHref(p)} className="index-card rs-card">
             <span className="rs-head">
-              <span className="rs-id">R.{p.index}</span>
+              <span className="rs-id">STUDY {p.index}</span>
               <span className="rs-area">{p.discipline}</span>
             </span>
             <span className={`index-card-image rs-image ${p.coverClass ?? ''}`}>
               {p.cover ? <img src={p.cover} alt="" loading="lazy" /> : <span aria-hidden="true">{p.title}</span>}
-              <span className="index-card-number">EXHIBIT {p.index}</span>
             </span>
             <span className="rs-body">
               <span className="rs-title">{p.title}</span>

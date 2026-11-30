@@ -15,7 +15,7 @@ const navigation: NavItem[] = [
   { label: 'Curator’s note', href: '/about' },
 ];
 
-const SECTIONS = ['collection', 'projects', 'research', 'maker', 'curiosities'];
+const SECTIONS = ['collection', 'maker', 'projects', 'research', 'curiosities'];
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 const liveIn = (collection?: 'project' | 'research') =>

@@ -52,21 +52,21 @@ export default function Home() {
       <Reveal className="index-note-copy" delay={0.12}><p>I’m an electronics engineering student drawn to the space where useful things meet thoughtful experiences. I move between making, observing and asking questions: building physical prototypes, exploring digital interactions, and studying how people respond to technology.</p><p>This index brings those different threads together. There is no particular order to the exhibition. Neither is there to my brain.</p><Link href="/about" className="text-link">A little more about the curator ↗</Link></Reveal>
     </div></section>
 
+    <section className="index-maker-section" id="maker"><div className="wrap">
+      <p className="index-section-kicker">02 / THE MAKER</p>
+      <h2>Somewhere between<br /><em>art, design & engineering.</em></h2>
+      <MakerDiagram />
+      <Link href="/about" className="text-link">Meet the maker ↗</Link>
+    </div></section>
+
     <section className="index-collection-section" id="projects"><div className="wrap">
-      <div className="index-section-heading"><div><p className="index-section-kicker">02 / THINGS I HAVE MADE</p><h2>Projects</h2></div><p>Prototypes, products and playful attempts at making an idea tangible.</p></div>
+      <div className="index-section-heading"><div><p className="index-section-kicker">03 / THINGS I HAVE MADE</p><h2>Projects</h2></div><p>Prototypes, products and playful attempts at making an idea tangible.</p></div>
       <Cards items={liveProjects} />
     </div></section>
 
     <section className="index-research-section" id="research"><div className="wrap">
-      <div className="index-section-heading"><div><p className="index-section-kicker">03 / QUESTIONS I KEEP FOLLOWING</p><h2>Research</h2></div><p>Investigations into perception, interaction, creativity and the ways people relate to AI.</p></div>
+      <div className="index-section-heading"><div><p className="index-section-kicker">04 / QUESTIONS I KEEP FOLLOWING</p><h2>Research</h2></div><p>Investigations into perception, interaction, creativity and the ways people relate to AI.</p></div>
       <ResearchGrid />
-    </div></section>
-
-    <section className="index-maker-section" id="maker"><div className="wrap">
-      <p className="index-section-kicker">04 / THE MAKER</p>
-      <h2>Somewhere between<br /><em>art, design & engineering.</em></h2>
-      <MakerDiagram />
-      <Link href="/about" className="text-link">Meet the maker ↗</Link>
     </div></section>
 
     <section className="index-curiosities" id="curiosities"><div className="wrap">
