@@ -34,3 +34,12 @@ export const disciplineMap: Record<string, Discipline[]> = {
   'research:when-the-majority-is-wrong': ['engineering'],
   'research:when-a-hundred-machines-agree-to-disagree': ['design', 'engineering'],
 };
+
+/** Card copy for the Projects shelf on the home page (design type + one-line description). */
+export const projectCardCopy: Record<string, { type: string; line: string }> = {
+  'tactile-trails': { type: 'Inclusive Product Design', line: 'A toy that grows with your child' },
+  setu: { type: 'Product & Systems Design', line: 'Cable-driven disaster relief rover' },
+  'morse-code-logic-game': { type: 'Electronics & Interaction Design', line: 'A game of binary conversion' },
+  'eco-shield': { type: 'Materials & Surface Design', line: 'Biomimetic UV coating for solar cells' },
+  kaaya: { type: 'Wearable Interaction Design', line: 'Body movement to abstract art' },
+};

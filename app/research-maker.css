@@ -137,8 +137,10 @@ a.cr-room:focus-visible{outline:3px solid var(--accent-strong);outline-offset:-3
 /* ---------- Projects: same cards as Research, five across, portrait covers ---------- */
 .pj-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px}
 .pj-grid .rs-card .index-card-image.rs-image{aspect-ratio:4/5}
-.pj-grid .rs-title{font-size:clamp(20px,1.7vw,26px)}
-.pj-grid .rs-head{flex-direction:column;align-items:flex-start;gap:8px}
-.pj-grid .rs-area{text-align:left}
+.pj-grid .rs-card{container-type:inline-size}
+.pj-grid .rs-head{flex-direction:column;align-items:flex-start;gap:7px}
+.pj-grid .rs-area{text-align:left;white-space:nowrap;text-transform:none;letter-spacing:0;font-weight:500;font-size:clamp(10px,calc((100cqw - 34px) / 16.5),13px)}
+.pj-grid .rs-title{white-space:nowrap;font-size:clamp(14px,calc((100cqw - 34px) / 10.6),22px)}
+.pj-grid .rs-sub{font-size:clamp(12px,calc((100cqw - 34px) / 17),13px)}
 @media (max-width:1100px){.pj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.pj-grid{grid-template-columns:1fr}}
