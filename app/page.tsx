@@ -41,15 +41,24 @@ function Cards({ items }: { items: typeof projects }) {
 }
 
 export default function Home() {
+  const count = (c: 'project' | 'research') => String(projects.filter((p) => p.collection === c).length).padStart(2, '0');
   // registry order decides the sequence (and the exhibit numbers) inside each collection
   const inCollection = (c: 'project' | 'research') => projects.filter((p) => p.collection === c);
   const liveProjects = inCollection('project');
   return <>
     <BadgeHero />
 
-    <section className="index-note" id="collection"><div className="wrap index-note-grid">
-      <Reveal><p className="index-section-kicker">01 / THE COLLECTION</p><h2>Not quite a portfolio.<br /><em>Not quite a diary.</em></h2></Reveal>
-      <Reveal className="index-note-copy" delay={0.12}><p>I’m an electronics engineering student drawn to the space where useful things meet thoughtful experiences. I move between making, observing and asking questions: building physical prototypes, exploring digital interactions, and studying how people respond to technology.</p><p>This index brings those different threads together. There is no particular order to the exhibition. Neither is there to my brain.</p><Link href="/about" className="text-link">A little more about the curator ↗</Link></Reveal>
+    <section className="index-note" id="collection"><div className="wrap index-note-wrap">
+      <div className="index-note-grid">
+        <Reveal><p className="index-section-kicker">01 / THE COLLECTION</p><h2>Not quite a portfolio.<br /><em>Not quite a diary.</em></h2></Reveal>
+        <Reveal className="index-note-copy" delay={0.12}><p>I’m an electronics engineering student drawn to the space where useful things meet thoughtful experiences. I move between making, observing and asking questions: building physical prototypes, exploring digital interactions, and studying how people respond to technology.</p><p>This index brings those different threads together. There is no particular order to the exhibition. Neither is there to my brain.</p><Link href="/about" className="text-link">A little more about the curator ↗</Link></Reveal>
+      </div>
+      <nav className="cr-rooms" aria-label="Rooms in the collection">
+        <a href="#projects" className="cr-room cr-orange"><span className="cr-n">{count('project')}</span><span className="cr-t">Projects</span><span className="cr-d">Things I have made</span><span className="cr-a" aria-hidden="true">↓</span></a>
+        <a href="#research" className="cr-room cr-dark"><span className="cr-n">{count('research')}</span><span className="cr-t">Research</span><span className="cr-d">Questions I keep following</span><span className="cr-a" aria-hidden="true">↓</span></a>
+        <a href="#curiosities" className="cr-room cr-light"><span className="cr-t">Cabinet</span><span className="cr-d">Things that shape how I think</span><span className="cr-a" aria-hidden="true">↓</span></a>
+        <Link href="/about" className="cr-room cr-light"><span className="cr-t">Curator’s note</span><span className="cr-d">The ideas behind the work</span><span className="cr-a" aria-hidden="true">↗</span></Link>
+      </nav>
     </div></section>
 
     <section className="index-maker-section" id="maker"><div className="wrap">
