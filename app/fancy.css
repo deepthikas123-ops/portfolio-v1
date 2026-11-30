@@ -26,11 +26,6 @@
 .fx-ul.text-link,.fx-ul.index-secondary-link{border-bottom:0;position:relative;display:inline-block}
 .fx-ul-line{position:absolute;bottom:0;height:1px;background:currentColor;pointer-events:none}
 
-/* Underline to background (footer contact links) */
-.footer-links .fx-ub{position:relative;display:inline-block;border-bottom:0;padding:2px 3px;margin:-2px -3px}
-.fx-ub-bg{position:absolute;left:0;right:0;bottom:0;background:var(--accent);pointer-events:none}
-.fx-ub-text{position:relative}
-.site-footer .footer-links .fx-ub:hover{color:inherit}
 .footer-cta em{font-style:normal;color:var(--accent)}
 .footer-cta .fx-cut-line{text-wrap:balance}
 .footer-cta .fx-cut-word,.footer-cta .fx-cut-inner{display:inline-block}

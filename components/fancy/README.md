@@ -6,11 +6,10 @@ Motion pieces adapted from [Fancy Components](https://www.fancycomponents.dev) b
 | File | Original | Used in |
 | --- | --- | --- |
 | `VerticalCutReveal.tsx` | text/vertical-cut-reveal | Home section headings (Collection, Maker, Projects, Research); footer headline |
-| `NumberTicker.tsx` | text/basic-number-ticker | Collection room counts (05 projects, 08 research) |
+| `NumberTicker.tsx` | text/basic-number-ticker | Collection room counts (05 projects, 08 research), counted slowly so each number is read |
 | `LetterSwap.tsx` | text/letter-swap-pingpong-anim | Collection room titles, triggered by the whole tile |
 | `TextHighlighter.tsx` | text/text-highlighter | One phrase on the home page, one on the Curator's note |
-| `UnderlineLink.tsx` → `UnderlineLink` | text/underline-goes-out-comes-in | "↗" text links on Home and the Curator's note |
-| `UnderlineLink.tsx` → `UnderlineToBackgroundLink` | text/underline-to-background | Footer contact links (every page) |
+| `UnderlineLink.tsx` | text/underline-goes-out-comes-in | "↗" text links on Home and the Curator's note |
 
 Adaptations: framer-motion (already in the project) instead of `motion/react`; plain CSS in `app/fancy.css` instead of
 Tailwind; the studio's black / white / orange palette and Inter; one shared ease curve; keyboard focus triggers every

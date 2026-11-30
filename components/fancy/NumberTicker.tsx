@@ -7,7 +7,7 @@
  * MIT © 2024 Daniel Petho (see ./LICENSE-fancy-components.txt)
  *
  * Changes: counts up once when it scrolls into view (not on mount); pads to two digits like the site's catalogue
- * numbers ("05", "08"); a shorter ease-out; screen readers get the final number; reduced motion shows the final number.
+ * numbers ("05", "08"); a slower, gentle ease-out (about 2.6s) so each number is readable; screen readers get the final number; reduced motion shows the final number.
  */
 
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
@@ -15,7 +15,7 @@ import { useEffect, useRef } from 'react';
 
 type Props = { target: number; from?: number; pad?: number; duration?: number; className?: string };
 
-export default function NumberTicker({ target, from = 0, pad = 2, duration = 1.4, className }: Props) {
+export default function NumberTicker({ target, from = 0, pad = 2, duration = 2.6, className }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
   const reduce = useReducedMotion();
@@ -29,7 +29,7 @@ export default function NumberTicker({ target, from = 0, pad = 2, duration = 1.4
     }
     if (!inView) return;
     count.set(from);
-    const controls = animate(count, target, { duration, ease: [0.16, 1, 0.3, 1] });
+    const controls = animate(count, target, { duration, ease: [0.33, 1, 0.68, 1] });
     return () => controls.stop();
   }, [inView, reduce, target, from, duration, count]);
 
