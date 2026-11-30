@@ -3,6 +3,7 @@ import { Reveal } from '@/components/Motion';
 import BadgeHero from '@/components/BadgeHero';
 import Corkboard from '@/components/Corkboard';
 import MissingPiece from '@/components/MissingPiece';
+import MuseumExit from '@/components/MuseumExit';
 import ProjectsGrid from '@/components/home/ProjectsGrid';
 import ResearchGrid from '@/components/home/ResearchGrid';
 import MakerDiagram from '@/components/home/MakerDiagram';
@@ -54,5 +55,7 @@ export default function Home() {
     </div></section>
 
     <MissingPiece />
+
+    <MuseumExit />
   </>;
 }

@@ -10,7 +10,7 @@
  * - takes an array of lines (each may be emphasised in orange) so headings keep their <br /> and <em> structure;
  * - starts when the heading scrolls into view (once), instead of on mount;
  * - uses the site's own ease-out curve rather than the original spring, so it feels controlled rather than bouncy;
- * - renders the plain text with no motion when the visitor prefers reduced motion;
+ * - shows the words in place with no motion when the visitor prefers reduced motion (same markup, so hydration matches);
  * - Tailwind classes replaced by the `fx-cut*` classes in app/fancy.css.
  */
 
@@ -33,19 +33,6 @@ export default function VerticalCutReveal({ lines, staggerDuration = 0.055, dela
   const reduce = useReducedMotion();
   const full = lines.map((l) => l.text).join(' ');
 
-  if (reduce) {
-    return (
-      <span className={className}>
-        {lines.map((l, i) => (
-          <Fragment key={i}>
-            {i > 0 && <br />}
-            {l.em ? <em>{l.text}</em> : l.text}
-          </Fragment>
-        ))}
-      </span>
-    );
-  }
-
   let n = 0;
   return (
     <span ref={ref} className={`fx-cut${className ? ` ${className}` : ''}`}>
@@ -62,9 +49,9 @@ export default function VerticalCutReveal({ lines, staggerDuration = 0.055, dela
                 <span className="fx-cut-word">
                   <motion.span
                     className="fx-cut-inner"
-                    initial={{ y: '110%' }}
-                    animate={{ y: inView ? '0%' : '110%' }}
-                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: delay + i * staggerDuration }}
+                    initial={reduce ? false : { y: '110%' }}
+                    animate={{ y: reduce || inView ? '0%' : '110%' }}
+                    transition={reduce ? { duration: 0 } : { duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: delay + i * staggerDuration }}
                   >
                     {w}
                   </motion.span>
