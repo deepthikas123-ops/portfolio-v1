@@ -64,5 +64,6 @@ body.has-zoomable main section img:not(a img):not(.proj-nav img){cursor:zoom-in}
 
 /* touch screens: covers reveal their colour as they scroll through the middle of the screen (see Interactions.tsx) */
 @media (hover:none){
+  .index-card.rs-card .index-card-image img{transition:transform .7s,filter .67s ease}
   .index-card.rs-card.is-seen .index-card-image img{filter:grayscale(.35)}
 }
