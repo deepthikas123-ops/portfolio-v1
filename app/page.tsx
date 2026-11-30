@@ -3,6 +3,8 @@ import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import BadgeHero from '@/components/BadgeHero';
 import Corkboard from '@/components/Corkboard';
 import MissingPiece from '@/components/MissingPiece';
+import ResearchGrid from '@/components/home/ResearchGrid';
+import MakerDiagram from '@/components/home/MakerDiagram';
 import { projects, projectHref } from '@/components/projects';
 
 function Cards({ items }: { items: typeof projects }) {
@@ -42,7 +44,6 @@ export default function Home() {
   // registry order decides the sequence (and the exhibit numbers) inside each collection
   const inCollection = (c: 'project' | 'research') => projects.filter((p) => p.collection === c);
   const liveProjects = inCollection('project');
-  const research = inCollection('research');
   return <>
     <BadgeHero />
 
@@ -58,12 +59,14 @@ export default function Home() {
 
     <section className="index-research-section" id="research"><div className="wrap">
       <div className="index-section-heading"><div><p className="index-section-kicker">03 / QUESTIONS I KEEP FOLLOWING</p><h2>Research</h2></div><p>Investigations into perception, interaction, creativity and the ways people relate to AI.</p></div>
-      <Cards items={research} />
+      <ResearchGrid />
     </div></section>
 
     <section className="index-maker-section" id="maker"><div className="wrap">
-      <p className="index-section-kicker">04 / THE MAKER</p><div className="index-maker-grid"><div><h2>Somewhere between<br /><em>art, design & engineering.</em></h2><p className="index-maker-intro">I like ideas that can be felt, tested, questioned and made real. My work often begins with a human observation, takes shape through design, and finds its way into the world through technology.</p><Link href="/about" className="text-link">Meet the maker ↗</Link></div>
-      <div className="index-intersection" aria-label="Art, design and engineering overlap in my practice"><div className="intersection-circle circle-art"><span>ART</span></div><div className="intersection-circle circle-design"><span>DESIGN</span></div><div className="intersection-circle circle-engineering"><span>ENGINEERING</span></div><span className="intersection-centre">ME</span></div></div>
+      <p className="index-section-kicker">04 / THE MAKER</p>
+      <h2>Somewhere between<br /><em>art, design & engineering.</em></h2>
+      <MakerDiagram />
+      <Link href="/about" className="text-link">Meet the maker ↗</Link>
     </div></section>
 
     <section className="index-curiosities" id="curiosities"><div className="wrap">

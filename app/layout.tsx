@@ -3,6 +3,7 @@ import "./globals.css";
 import "./editorial.css";
 import "./motion.css";
 import "./hero-badge.css";
+import "./research-maker.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
