@@ -22,6 +22,20 @@ export default function Interactions() {
     main.classList.add('page-enter');
   }, [pathname]);
 
+  // touch screens have no hover: project / research covers turn to colour while they cross the middle of the screen
+  useEffect(() => {
+    const touch = window.matchMedia('(hover: none)');
+    if (!touch.matches || !('IntersectionObserver' in window)) return;
+    const cards = document.querySelectorAll<HTMLElement>('.rs-card');
+    if (!cards.length) return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('is-seen', e.isIntersecting)),
+      { rootMargin: '-38% 0px -38% 0px' },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, [pathname]);
+
   // reading progress for long case studies
   useEffect(() => {
     if (!isCase) return;
