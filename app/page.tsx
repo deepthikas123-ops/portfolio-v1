@@ -27,10 +27,10 @@ export default function Home() {
     </div></section>
 
     <section className="index-maker-section vn-section" id="maker"><div className="wrap">
-      <p className="index-section-kicker">02 / THE MAKER</p>
-      <h2>Somewhere between<br /><em>art, design & engineering.</em></h2>
-      <MakerVenn />
-      <Link href="/about" className="text-link">Meet the maker ↗</Link>
+      <MakerVenn
+        head={<><p className="index-section-kicker">02 / THE MAKER</p><h2>Somewhere between<br /><em>art, design & engineering.</em></h2></>}
+        foot={<Link href="/about" className="text-link">Meet the maker ↗</Link>}
+      />
     </div></section>
 
     <section className="index-collection-section" id="projects"><div className="wrap">
