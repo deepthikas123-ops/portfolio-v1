@@ -4,6 +4,7 @@ import "./editorial.css";
 import "./motion.css";
 import "./hero-badge.css";
 import "./research-maker.css";
+import "./fancy.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
@@ -27,6 +28,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet" />
-  <noscript><style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style></noscript>
+  <noscript><style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}.fx-cut-inner{transform:none!important}`}</style></noscript>
   </head><body><Header /><main>{children}</main><Footer /><BackToTop /><Interactions /><Analytics /></body></html>;
 }

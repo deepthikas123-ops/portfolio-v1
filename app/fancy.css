@@ -1,0 +1,38 @@
+/*
+ * Motion pieces adapted from Fancy Components (MIT © 2024 Daniel Petho, components/fancy/LICENSE-fancy-components.txt).
+ * Styling only for components/fancy/*; nothing here changes existing elements at rest.
+ */
+.fx-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Vertical Cut Reveal: each word rises out of its own clipped slot */
+.fx-cut{display:block}
+.fx-cut-line{display:block}
+.fx-cut-word{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
+.fx-cut-inner{display:inline-block;will-change:transform}
+
+/* Number Ticker: fixed-width digits so the tile never twitches */
+.fx-tick{font-variant-numeric:tabular-nums}
+
+/* Letter Swap: split-flap tile titles */
+.fx-ls{position:relative;display:inline-flex;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.fx-ls-cell{position:relative;display:inline-block;white-space:pre}
+.fx-ls-a{display:inline-block}
+.fx-ls-b{position:absolute;left:0;top:0;transform:translateY(-130%)}
+
+/* Text Highlighter */
+.fx-hl{display:inline;padding:0 .08em;margin:0 -.08em}
+
+/* Underline: goes out, comes in (replaces the 1px border on .text-link) */
+.fx-ul.text-link,.fx-ul.index-secondary-link{border-bottom:0;position:relative;display:inline-block}
+.fx-ul-line{position:absolute;bottom:0;height:1px;background:currentColor;pointer-events:none}
+
+/* Underline to background (footer contact links) */
+.footer-links .fx-ub{position:relative;display:inline-block;border-bottom:0;padding:2px 3px;margin:-2px -3px}
+.fx-ub-bg{position:absolute;left:0;right:0;bottom:0;background:var(--accent);pointer-events:none}
+.fx-ub-text{position:relative}
+.site-footer .footer-links .fx-ub:hover{color:inherit}
+.footer-cta em{font-style:normal;color:var(--accent)}
+.footer-cta .fx-cut-line{text-wrap:balance}
+.footer-cta .fx-cut-word,.footer-cta .fx-cut-inner{display:inline-block}
+.footer-cta .fx-cut-line{display:block}
+.index-section-heading h2 .fx-cut,.index-section-heading h2 .fx-cut *{font-size:inherit;color:inherit;letter-spacing:inherit;vertical-align:top}
