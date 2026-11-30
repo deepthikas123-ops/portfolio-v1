@@ -5,7 +5,7 @@ import Corkboard from '@/components/Corkboard';
 import MissingPiece from '@/components/MissingPiece';
 import ProjectsGrid from '@/components/home/ProjectsGrid';
 import ResearchGrid from '@/components/home/ResearchGrid';
-import MakerDiagram from '@/components/home/MakerDiagram';
+import MakerVenn from '@/components/home/MakerVenn';
 import { projects } from '@/components/projects';
 
 export default function Home() {
@@ -26,10 +26,10 @@ export default function Home() {
       </nav>
     </div></section>
 
-    <section className="index-maker-section" id="maker"><div className="wrap">
+    <section className="index-maker-section vn-section" id="maker"><div className="wrap">
       <p className="index-section-kicker">02 / THE MAKER</p>
       <h2>Somewhere between<br /><em>art, design & engineering.</em></h2>
-      <MakerDiagram />
+      <MakerVenn />
       <Link href="/about" className="text-link">Meet the maker ↗</Link>
     </div></section>
 
