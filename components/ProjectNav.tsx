@@ -9,6 +9,7 @@ function Side({ label, p, align }: { label: string; p: Project; align: 'left' | 
         <Link href={projectHref(p)} className="name">
           <span className="nav-idx">{p.index}</span>
           {p.title}
+          {p.status === 'ongoing' && <span className="status-ongoing is-small">Ongoing</span>}
         </Link>
       ) : (
         <p className="name">

@@ -13,7 +13,10 @@ export default function ResearchGrid() {
         <StaggerItem as="li" key={p.slug} className="rs-item">
           <Link href={projectHref(p)} className="index-card rs-card">
             <span className="rs-head">
-              <span className="rs-id">STUDY {p.index}</span>
+              <span className="rs-tags">
+                <span className="rs-id">STUDY {p.index}</span>
+                {p.status === 'ongoing' && <span className="status-ongoing">Ongoing</span>}
+              </span>
               <span className="rs-area">{p.discipline}</span>
             </span>
             <span className={`index-card-image rs-image ${p.coverClass ?? ''}`}>

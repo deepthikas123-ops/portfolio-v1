@@ -138,6 +138,7 @@ export default function Header() {
                       <Link key={p.slug} href={projectHref(p)}>
                         <span className="nav-idx">{p.index}</span>
                         {p.title}
+                        {p.status === 'ongoing' && <span className="status-ongoing is-small">Ongoing</span>}
                       </Link>
                     ))}
                   </div>
@@ -182,6 +183,7 @@ export default function Header() {
                     {items.map((p) => (
                       <Link key={p.slug} href={projectHref(p)} onClick={() => setMobile(false)}>
                         {p.index} · {p.title}
+                        {p.status === 'ongoing' && <span className="status-ongoing is-small">Ongoing</span>}
                       </Link>
                     ))}
                   </div>

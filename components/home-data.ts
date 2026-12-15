@@ -13,6 +13,7 @@ export const researchVenue: Record<string, string> = {
   'the-calculator-fallacy': 'Submitted · 16th International Conference of the European Academy of Design (TRUST–DISTRUST)',
   'when-the-majority-is-wrong': '13th IEEE UPCON 2026',
   'when-a-hundred-machines-agree-to-disagree': 'Submitted · Information+ 2027, Politecnico di Milano',
+  mosaic: 'Study in progress · SCALE Lab',
 };
 
 /**

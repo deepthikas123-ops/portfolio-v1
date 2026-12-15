@@ -43,6 +43,8 @@ export type Project = {
   cover?: string;
   /** CSS class for a generated cover when no image exists (e.g. 'fog-cover'). */
   coverClass?: string;
+  /** Work still in progress: shows an "Ongoing" label on cards, menus and the case study. */
+  status?: 'ongoing';
 };
 
 type ProjectInput = Omit<Project, 'index' | 'slug'>;
@@ -158,6 +160,15 @@ const list: ProjectInput[] = [
     live: true,
     cover: '/images/hundred-machines-meaning-space.png',
     coverClass: 'fit-contain fit-light',
+  },
+  {
+    collection: 'research',
+    title: 'MOSAIC',
+    subtitle: 'The space between memories: reconstructing SCALE Lab through the spatial memories of its former interns',
+    discipline: 'Spatial Memory',
+    live: true,
+    cover: '/images/covers/card-mosaic.jpg',
+    status: 'ongoing',
   },
 ];
 
